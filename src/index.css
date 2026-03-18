@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ╔══════════════════════════════════════════════════════╗
+   ║         PROFESSIONAL THEME — CSS VARIABLES           ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+/* ── LIGHT MODE (default) ────────────────────── */
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-card2: #f8fafc;
+  --bg-nav: linear-gradient(135deg, #0f4c81 0%, #1a6fad 55%, #0d8ea4 100%);
+  --bg-footer: linear-gradient(135deg, #0c3d6b 0%, #155a94 55%, #0a7a8d 100%);
+  --bg-section: linear-gradient(160deg, #e0ecf8 0%, #ddf4f7 50%, #e8f5f8 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #0f4c81;
+  --accent-light: #1a6fad;
+  --accent-glow: rgba(15, 76, 129, 0.15);
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --card-shadow: 0 4px 24px rgba(15, 76, 129, 0.08);
+  --badge-bg: #dbeafe;
+  --badge-text: #1e40af;
+  --gradient-acc: linear-gradient(135deg, #0f4c81 0%, #0d8ea4 100%);
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: linear-gradient(180deg, #1a6fad 0%, #0d8ea4 100%);
+  --scrollbar-thumb-h: linear-gradient(180deg, #0f4c81 0%, #1a6fad 100%);
+}
+
+/* ── DARK MODE ────────────────────────────────── */
+.dark {
+  --bg-page: #060d1a;
+  --bg-card: #0d1829;
+  --bg-card2: #111e33;
+  --bg-nav: linear-gradient(135deg, #060d1a 0%, #0d1829 55%, #081624 100%);
+  --bg-footer: linear-gradient(135deg, #040910 0%, #0a1421 55%, #060d1a 100%);
+  --bg-section: linear-gradient(160deg, #060d1a 0%, #0a1421 50%, #080f1d 100%);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-light: #7dd3fc;
+  --accent-glow: rgba(56, 189, 248, 0.12);
+  --border: #1e2d45;
+  --border-light: #162436;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --badge-bg: rgba(56, 189, 248, 0.1);
+  --badge-text: #38bdf8;
+  --gradient-acc: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  --scrollbar-track: #0d1829;
+  --scrollbar-thumb: linear-gradient(180deg, #0ea5e9 0%, #06b6d4 100%);
+  --scrollbar-thumb-h: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+}
+
+/* ── Base ────────────────────────────────────── */
+*,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a6fad #e2e8f0;
+}
+
+.dark * {
+  scrollbar-color: #0ea5e9 #0d1829;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-h);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+
+/* ── Custom Scrollbar ─────────────────────────────────── */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4338ca #0f172a;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4338ca 0%, #312e81 100%);
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: #0f172a;
+}
