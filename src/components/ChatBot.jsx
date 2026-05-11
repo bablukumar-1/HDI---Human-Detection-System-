@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FiMessageCircle, FiX, FiSend, FiCpu } from 'react-icons/fi';
 import { MdOutlineFaceRetouchingNatural } from 'react-icons/md';
+import ObjectHuman from '../DataJson/human';
 
 /* ══════════════════════════════════════════════════════
    KNOWLEDGE BASE — Human Detection System @ SVSU
@@ -28,6 +29,7 @@ Built by **Code-Titan** team as a major college project.`,
 • **Bablu Kumar** — Team Leader & Developer
 • **Gyanendra Chaudhary** — Idea & Design Developer
 • **Dr. Ashima** — Project Mentor
+• **Dr. Tarun Kumar** — Project Mentor
 
 The project is affiliated with the **Faculty of Engineering & Technology, SVSU, Meerut, UP — 250005**.`,
     },
@@ -222,9 +224,80 @@ Good luck with the Human Detection System project! 🚀`,
     },
 ];
 
+function normalize(text = '') {
+    return String(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function formatPerson(person) {
+    return `• **${person.name}**\n  - Role: ${person.role || 'N/A'}\n  - Department: ${person.department || 'N/A'}\n  - Enrollment: ${person.enrollment_No || 'N/A'}`;
+}
+
+function findDynamicAnswer(input) {
+    const q = normalize(input);
+    const people = Array.isArray(ObjectHuman) ? ObjectHuman : [];
+    if (!q || people.length === 0) return null;
+
+    // Leader/mentor style questions.
+    if (/(leader|project leader|team leader|who is leader|mentor|project mentor)/.test(q)) {
+        const leaders = people.filter((p) => normalize(p.projectRole).includes('leader'));
+        const mentors = people.filter((p) => normalize(p.projectRole).includes('mentor'));
+        const rows = [...leaders, ...mentors];
+        if (rows.length > 0) {
+            return `👤 **Project leadership details:**\n\n${rows.map(formatPerson).join('\n\n')}`;
+        }
+    }
+
+    // Enrollment based lookup.
+    const enrollmentMatch = q.match(/\d{6,}/);
+    if (enrollmentMatch) {
+        const enrollment = enrollmentMatch[0];
+        const found = people.find((p) => String(p.enrollment_No || '').includes(enrollment));
+        if (found) {
+            return `🔎 **Enrollment match found:**\n\n${formatPerson(found)}\n\n- Project Role: ${found.projectRole || 'N/A'}`;
+        }
+        return `⚠️ I could not find any user with enrollment number **${enrollment}**.`;
+    }
+
+    // Name-based lookup from query.
+    const byName = people.find((p) => {
+        const n = normalize(p.name);
+        if (!n) return false;
+        const tokens = n.split(' ').filter((part) => part && part.length > 2);
+        const tokenHit = tokens.some((part) => q.includes(part));
+        return q.includes(n) || n.split(' ').every((part) => part && q.includes(part)) || tokenHit;
+    });
+    if (byName) {
+        return `🧾 **User details:**\n\n${formatPerson(byName)}\n\n- Project Role: ${byName.projectRole || 'N/A'}\n- College: ${byName.college || 'N/A'}`;
+    }
+
+    // Department based lookup.
+    const deptTrigger = /(department|dept|from|in)\s+([a-z.& ]{2,15})/;
+    const deptMatch = q.match(deptTrigger);
+    if (deptMatch) {
+        const deptRaw = deptMatch[2].trim();
+        const dept = deptRaw.replace(/\b(students?|faculty|people|members?)\b/g, '').trim();
+        const foundByDept = people.filter((p) => normalize(p.department) === normalize(dept));
+        if (foundByDept.length > 0) {
+            const preview = foundByDept.slice(0, 5).map((p) => `• ${p.name} (${p.enrollment_No || 'N/A'})`).join('\n');
+            const more = foundByDept.length > 5 ? `\n…and ${foundByDept.length - 5} more.` : '';
+            return `🏢 **Department: ${foundByDept[0].department}**\nTotal members: **${foundByDept.length}**\n\n${preview}${more}`;
+        }
+        return `⚠️ I could not find any users in department **${deptRaw}**.`;
+    }
+
+    return null;
+}
+
 /* ── Smart matcher ─────────────────────────────── */
 function findAnswer(input) {
     const q = input.toLowerCase().trim();
+    const dynamic = findDynamicAnswer(q);
+    if (dynamic) return dynamic;
+
     let best = null;
     let bestScore = 0;
 

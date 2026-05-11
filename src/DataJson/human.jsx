@@ -27,7 +27,6 @@ const ObjectHuman = [
     department: "CSE",
     college: "SITE",
     enrollment_No: "2201000000746",
-    projectRole: "Mentor",
   },
   {
     name: "Dr. Sharvan",
@@ -62,6 +61,7 @@ const ObjectHuman = [
     department: "CSE",
     college: "SITE",
     enrollment_No: "SU201500100",
+    projectRole: "Mentor",
   },
   {
     name: "Chandra Bhushan Kumar",

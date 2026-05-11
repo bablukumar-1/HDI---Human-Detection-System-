@@ -6,10 +6,9 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import {
   FiMenu, FiX, FiChevronDown,
-  FiMoon, FiSun, FiShield,
+  FiShield,
   FiHome, FiInfo, FiCamera, FiGrid, FiClipboard, FiLogIn, FiUserPlus,
 } from 'react-icons/fi';
-import { useTheme } from '../context/ThemeContext';
 
 /* ── Window width hook ─────────────────────────── */
 const useWindowWidth = () => {
@@ -20,46 +19,6 @@ const useWindowWidth = () => {
     return () => window.removeEventListener('resize', h);
   }, []);
   return width;
-};
-
-/* ── Pill-shaped dark mode toggle ─────────────── */
-const PillToggle = ({ compact = false }) => {
-  const { darkMode, toggleDarkMode } = useTheme();
-  const w = compact ? 44 : 52;
-  const h = compact ? 24 : 28;
-  const circle = compact ? 16 : 20;
-  const pad = compact ? 3 : 4;
-
-  return (
-    <button
-      onClick={toggleDarkMode}
-      title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-      aria-label="Toggle dark mode"
-      style={{
-        width: `${w}px`, height: `${h}px`, borderRadius: '999px',
-        background: darkMode ? 'rgba(56,189,248,0.3)' : 'rgba(255,255,255,0.2)',
-        border: '2px solid rgba(255,255,255,0.35)',
-        position: 'relative', cursor: 'pointer', flexShrink: 0,
-        transition: 'background 0.3s',
-      }}
-    >
-      <span style={{
-        position: 'absolute',
-        top: `${pad - 2}px`,
-        left: darkMode ? `${w - circle - pad + 2}px` : `${pad - 2}px`,
-        width: `${circle}px`, height: `${circle}px`,
-        borderRadius: '50%', background: '#fff',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: `${circle * 0.55}px`,
-        transition: 'left 0.3s',
-        boxShadow: '0 1px 4px rgba(0,0,0,0.3)',
-      }}>
-        {darkMode
-          ? <FiMoon style={{ color: '#0ea5e9' }} />
-          : <FiSun style={{ color: '#f59e0b' }} />}
-      </span>
-    </button>
-  );
 };
 
 const HUB_LINKS = [
@@ -221,14 +180,12 @@ const Navbar = () => {
               boxShadow: '0 3px 12px rgba(0,0,0,0.15)',
             }}>Sign Up</Link>
 
-            <PillToggle />
           </div>
         )}
 
         {/* RIGHT — Mobile controls */}
         {isMobile && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-            <PillToggle compact />
             <button
               onClick={() => setMenuOpen(o => !o)}
               aria-label="Toggle menu"
